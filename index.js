@@ -62,7 +62,7 @@ const { parseExport } = require('./whatsapp-export');
 const tokenRefresh = require('./token-refresh');
 const embeddings = require('./embeddings');
 
-const VERSION = '1.7.2';
+const VERSION = '1.7.3';
 
 // Instancia perezosa del webhook (usa la config del entorno al primer uso).
 let _webhook = null;
@@ -318,6 +318,27 @@ fastify.post('/api/taller/ideas', async (req, reply) => {
     hobby: b.hobby,
     body: b.body,
     requestKey: b.requestKey,
+  });
+});
+// ---- v1.7.3: gestión completa de ideas y talleres vía puente ----
+fastify.get('/api/taller/ideas', async () => taller.listIdeas(cfg()));
+fastify.post('/api/taller/ideas/:id/convert', async (req, reply) => {
+  const id = (req.params && req.params.id) || '';
+  if (!id) return reply.code(400).send({ ok: false, error: 'id_requerido' });
+  return taller.convertIdea(cfg(), id);
+});
+fastify.get('/api/taller/projects', async () => taller.listProjects(cfg()));
+fastify.post('/api/taller/projects', async (req, reply) => {
+  const b = req.body || {};
+  if (!b.title || typeof b.title !== 'string' || !b.title.trim())
+    return reply.code(400).send({ ok: false, error: 'title_requerido' });
+  return taller.createProject(cfg(), {
+    title: b.title,
+    hobby: b.hobby,
+    description: b.description,
+    status: b.status,
+    steps: b.steps,
+    materials: b.materials,
   });
 });
 

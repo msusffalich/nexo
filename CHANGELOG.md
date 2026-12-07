@@ -1,5 +1,12 @@
 # NEXO — Changelog
 
+## v1.7.3 — 7 de diciembre de 2026
+
+**Creación de talleres desde el chat, en un paso.**
+
+- Nuevas rutas que exponen funciones que el adaptador de Taller ya tenía: `GET /api/taller/ideas` (listar), `POST /api/taller/ideas/:id/convert` (idea → taller), `GET /api/taller/projects` (listar) y `POST /api/taller/projects` (crear taller directo).
+- Con esto, Muse crea la idea y la convierte en taller sin pasos manuales. Sin cambios de configuración: mismas variables `TALLER_URL` y `TALLER_BRIDGE_KEY`.
+
 ## v1.7.2 — 29 de septiembre de 2026
 
 **Manual de usuario dentro de la app + correcciones de documentación.**
